@@ -10,6 +10,7 @@ import KCMembers from './Pages/KCMembers';
 import RecentActivity from './Components/RecentActivity';
 import Reports from './Pages/Reports';
 import AJMTPapers from './Pages/AJMTPapersPage';
+import AJMTConfPapers from './Pages/AJMTConfPapersPage';
 import NewArrivalsAndNews from './Pages/NewArrivalsAndNews';
 import UploadExcel from './Pages/UploadExcel';
 
@@ -39,6 +40,7 @@ function App() {
             <Route path='/recentactivity' element={<RecentActivity />} />
             <Route path='/reports' element={<Reports />} />
             <Route path='/ajmtpapers' element={<AJMTPapers />} />
+            <Route path='/ajmtconfpapers' element={<AJMTConfPapers />} />
             <Route path='/new-arrivals-news' element={<NewArrivalsAndNews />} />
             <Route path='/uploadExcel' element={<UploadExcel />} />
             <Route path="*" element={<Navigate to="/" />} />

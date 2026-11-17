@@ -27,6 +27,10 @@ const permissionsSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    ajmtConfPapers: {
+      type: Boolean,
+      default: false,
+    },
     reports: {
       type: Boolean,
       default: false,

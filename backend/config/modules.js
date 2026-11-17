@@ -5,6 +5,7 @@ module.exports = [
   "kcMembers",
   "arrivalsNews",
   "ajmtPapers",
+  "ajmtConfPapers",
   "reports",
   "options",
 ];

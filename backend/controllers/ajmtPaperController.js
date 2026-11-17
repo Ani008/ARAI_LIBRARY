@@ -609,7 +609,7 @@ exports.downloadPaper = async (req, res) => {
 
 exports.sendAuthorsEmail = async (req, res) => {
   try {
-    const { emails, html } = req.body;
+    const { emails, html, subject } = req.body;
 
     // ✅ Debug logs (after destructuring)
     console.log("Emails received:", emails);
@@ -631,7 +631,7 @@ exports.sendAuthorsEmail = async (req, res) => {
     // ✅ Call correct service
     const emailResult = await sendAuthorsEmail(
       emailList,
-      "AJMT Paper Communication",
+      subject || "AJMT Paper Communication",
       html
     );
 

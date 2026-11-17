@@ -14,6 +14,7 @@ const fullAccess = {
   kcMembers: true,
   arrivalsNews: true,
   ajmtPapers: true,
+  ajmtConfPapers: true,
   reports: true,
   upload: true,
 };
@@ -25,6 +26,7 @@ const noAccess = {
   kcMembers: false,
   arrivalsNews: false,
   ajmtPapers: false,
+  ajmtConfPapers: false,
   reports: false,
   upload: false,
 };

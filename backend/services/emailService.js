@@ -93,6 +93,41 @@ const sendReviewerEmail = async (
 };
 
 // =========================
+// 📩 SEND ABSTRACT REVIEWER EMAIL
+// (abstract text only - NO paper PDF is attached)
+// =========================
+const sendAbstractReviewerEmail = async (
+  reviewerEmail,
+  paperData,
+  customSubject = null,
+  customBody = null,
+) => {
+  try {
+    const transporter = createTransporter();
+
+    const mailOptions = {
+      from: `"AJMT Journal" <${process.env.MAIL_FROM_AUTHORS}>`,
+      to: reviewerEmail,
+      subject:
+        customSubject ||
+        `Abstract Review Request: ${paperData.paperTitle}`,
+      html: customBody,
+    };
+
+    const info = await transporter.sendMail(mailOptions);
+
+    return {
+      success: true,
+      messageId: info.messageId,
+      message: "Abstract reviewer email sent successfully",
+    };
+  } catch (error) {
+    console.error("Abstract Reviewer Email Error:", error);
+    throw error;
+  }
+};
+
+// =========================
 // 📰 SEND NEWS EMAIL
 // =========================
 const sendNewsEmail = async (to, subject, body) => {
@@ -179,6 +214,7 @@ const sendAuthorsEmail = async (emails, subject, body) => {
 // =========================
 module.exports = {
   sendReviewerEmail,
+  sendAbstractReviewerEmail,
   sendNewsEmail,
   sendAuthorsEmail, // ✅ ADD THIS
   testEmailConfig,

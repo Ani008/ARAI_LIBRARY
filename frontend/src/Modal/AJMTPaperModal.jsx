@@ -14,6 +14,11 @@ import {
 } from "lucide-react";
 import EmailPreviewModal from "./EmailpreviewModal";
 import api from "../services/api";
+import ReviewerFeedbackEmailModal from "./ReviewerFeedbackEmailModal";
+import {
+  buildReviewerFeedbackEmail,
+  getRespondedReviewers,
+} from "../utils/reviewerFeedbackEmail";
 
 const AJMTPaperModal = ({ isOpen, onClose, paper = null, mode = "create" }) => {
   const editableRef = useRef(null);
@@ -66,6 +71,25 @@ const AJMTPaperModal = ({ isOpen, onClose, paper = null, mode = "create" }) => {
   const [emailPreviewHtml, setEmailPreviewHtml] = useState("");
 
   const [authorsEmailContent, setAuthorsEmailContent] = useState("");
+
+  // Reviewer-comments email (sent to authors)
+  const [showReviewerFeedbackEmail, setShowReviewerFeedbackEmail] = useState(false);
+  const [reviewerFeedbackEmail, setReviewerFeedbackEmail] = useState({ subject: "", html: "" });
+
+  // Only reviews that are SAVED in the DB count (not unsaved edits in the form)
+  const savedRespondedReviewers = getRespondedReviewers(paper?.reviewers || []);
+  const canSendReviewerFeedback = isEditMode && savedRespondedReviewers.length > 0;
+
+  const openReviewerFeedbackEmail = () => {
+    setReviewerFeedbackEmail(
+      buildReviewerFeedbackEmail({
+        reviewers: paper.reviewers,
+        uniqueId: formData.uniqueId,
+        paperTitle: formData.paperTitle,
+      }),
+    );
+    setShowReviewerFeedbackEmail(true);
+  };
 
   const toggleReviewFields = (index) => {
     setShowReviewFields((prev) => ({
@@ -395,7 +419,7 @@ subscription page of the Journal website at
 <p>
 Yours sincerely,<br/><br/>
 
-Dr. A. Madhava Rao (Assistant Editor)<br/>
+<b>Dr. A. Madhava Rao (Assistant Editor)<<br/>
 ARAI Journal of Mobility Technology<br/>
 Sr. Manager, Knowledge Centre<br/>
 ARAI, Kothrud<br/>
@@ -1168,14 +1192,30 @@ Tel: 202-6762-1126
                   <h3 className="text-lg font-semibold text-gray-900">
                     Reviewers ({reviewers.length})
                   </h3>
-                  <button
-                    type="button"
-                    onClick={addReviewer}
-                    className="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center"
-                  >
-                    <Plus size={16} className="mr-1" />
-                    Add Reviewer
-                  </button>
+                  <div className="flex items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={openReviewerFeedbackEmail}
+                      disabled={!canSendReviewerFeedback}
+                      title={
+                        canSendReviewerFeedback
+                          ? "Preview & send reviewer comments to the authors"
+                          : "Enabled after you save at least one reviewer's score / remarks / comments"
+                      }
+                      className="text-sm px-3 py-1.5 rounded border-2 border-blue-600 text-blue-600 font-medium flex items-center hover:bg-blue-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                    >
+                      <Mail size={16} className="mr-1" />
+                      Send Email to Authors
+                    </button>
+                    <button
+                      type="button"
+                      onClick={addReviewer}
+                      className="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center"
+                    >
+                      <Plus size={16} className="mr-1" />
+                      Add Reviewer
+                    </button>
+                  </div>
                 </div>
 
                 {!isEditMode && (
@@ -1483,6 +1523,18 @@ Tel: 202-6762-1126
             </div>
           </div>
         </div>
+      )}
+      {showReviewerFeedbackEmail && (
+        <ReviewerFeedbackEmailModal
+          isOpen={showReviewerFeedbackEmail}
+          onClose={() => setShowReviewerFeedbackEmail(false)}
+          paperId={paper?._id}
+          recipients={authors
+            .map((a) => a.authorEmail)
+            .filter((e) => e && e.trim() !== "")}
+          initialSubject={reviewerFeedbackEmail.subject}
+          initialHtml={reviewerFeedbackEmail.html}
+        />
       )}
       {/* Email Preview Modal */}
 

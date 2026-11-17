@@ -6,6 +6,7 @@ import {
   Newspaper,
   Library,
   FileSignature,
+  Presentation,
   Mail,
   Users,
   BarChart3,
@@ -32,6 +33,7 @@ const Sidebar = () => {
       title: "ARAI AJMT",
       items: [
         { name: "AJMT Papers", icon: FileSignature, path: "/ajmtpapers" },
+        { name: "AJMT Conf Paper", icon: Presentation, path: "/ajmtconfpapers" },
       ],
     },
     {

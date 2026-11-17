@@ -15,6 +15,7 @@ const kcMemberRoutes = require('./routes/kcMemberRoutes');
 const activitylogs = require('./routes/activityLogRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const ajmtPaperRoutes = require('./routes/ajmtPaperRoutes');
+const ajmtConfPaperRoutes = require('./routes/ajmtConfPaperRoutes');
 const arrivalsAndNewsRoutes = require('./routes/arrivalsAndNewsRoutes');
 
 const userRoutes = require("./routes/userRoutes");
@@ -42,6 +43,7 @@ app.use('/api/kcmembers', kcMemberRoutes);
 app.use('/api/activitylogs', activitylogs);
 app.use('/api/reports', reportRoutes);
 app.use('/api/ajmtpapers', ajmtPaperRoutes);
+app.use('/api/ajmtconfpapers', ajmtConfPaperRoutes);
 app.use('/api/arrivals-news', arrivalsAndNewsRoutes);
 
 app.use("/api/users", userRoutes);

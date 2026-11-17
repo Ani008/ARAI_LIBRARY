@@ -1,0 +1,324 @@
+diff --git a/backend/controllers/ajmtPaperController.js b/backend/controllers/ajmtPaperController.js
+index 44a8b03..76ad962 100644
+--- a/backend/controllers/ajmtPaperController.js
++++ b/backend/controllers/ajmtPaperController.js
+@@ -609,7 +609,7 @@ exports.downloadPaper = async (req, res) => {
+ 
+ exports.sendAuthorsEmail = async (req, res) => {
+   try {
+-    const { emails, html } = req.body;
++    const { emails, html, subject } = req.body;
+ 
+     // ✅ Debug logs (after destructuring)
+     console.log("Emails received:", emails);
+@@ -631,7 +631,7 @@ exports.sendAuthorsEmail = async (req, res) => {
+     // ✅ Call correct service
+     const emailResult = await sendAuthorsEmail(
+       emailList,
+-      "AJMT Paper Communication",
++      subject || "AJMT Paper Communication",
+       html
+     );
+ 
+diff --git a/frontend/src/Modal/AJMTPaperModal.jsx b/frontend/src/Modal/AJMTPaperModal.jsx
+index 660e273..6daf14b 100644
+--- a/frontend/src/Modal/AJMTPaperModal.jsx
++++ b/frontend/src/Modal/AJMTPaperModal.jsx
+@@ -14,6 +14,11 @@ import {
+ } from "lucide-react";
+ import EmailPreviewModal from "./EmailpreviewModal";
+ import api from "../services/api";
++import ReviewerFeedbackEmailModal from "./ReviewerFeedbackEmailModal";
++import {
++  buildReviewerFeedbackEmail,
++  getRespondedReviewers,
++} from "../utils/reviewerFeedbackEmail";
+ 
+ const AJMTPaperModal = ({ isOpen, onClose, paper = null, mode = "create" }) => {
+   const editableRef = useRef(null);
+@@ -67,6 +72,25 @@ const AJMTPaperModal = ({ isOpen, onClose, paper = null, mode = "create" }) => {
+ 
+   const [authorsEmailContent, setAuthorsEmailContent] = useState("");
+ 
++  // Reviewer-comments email (sent to authors)
++  const [showReviewerFeedbackEmail, setShowReviewerFeedbackEmail] = useState(false);
++  const [reviewerFeedbackEmail, setReviewerFeedbackEmail] = useState({ subject: "", html: "" });
++
++  // Only reviews that are SAVED in the DB count (not unsaved edits in the form)
++  const savedRespondedReviewers = getRespondedReviewers(paper?.reviewers || []);
++  const canSendReviewerFeedback = isEditMode && savedRespondedReviewers.length > 0;
++
++  const openReviewerFeedbackEmail = () => {
++    setReviewerFeedbackEmail(
++      buildReviewerFeedbackEmail({
++        reviewers: paper.reviewers,
++        uniqueId: formData.uniqueId,
++        paperTitle: formData.paperTitle,
++      }),
++    );
++    setShowReviewerFeedbackEmail(true);
++  };
++
+   const toggleReviewFields = (index) => {
+     setShowReviewFields((prev) => ({
+       ...prev,
+@@ -1168,14 +1192,30 @@ Tel: 202-6762-1126
+                   <h3 className="text-lg font-semibold text-gray-900">
+                     Reviewers ({reviewers.length})
+                   </h3>
+-                  <button
+-                    type="button"
+-                    onClick={addReviewer}
+-                    className="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center"
+-                  >
+-                    <Plus size={16} className="mr-1" />
+-                    Add Reviewer
+-                  </button>
++                  <div className="flex items-center gap-4">
++                    <button
++                      type="button"
++                      onClick={openReviewerFeedbackEmail}
++                      disabled={!canSendReviewerFeedback}
++                      title={
++                        canSendReviewerFeedback
++                          ? "Preview & send reviewer comments to the authors"
++                          : "Enabled after you save at least one reviewer's score / remarks / comments"
++                      }
++                      className="text-sm px-3 py-1.5 rounded border-2 border-blue-600 text-blue-600 font-medium flex items-center hover:bg-blue-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
++                    >
++                      <Mail size={16} className="mr-1" />
++                      Send Email to Authors
++                    </button>
++                    <button
++                      type="button"
++                      onClick={addReviewer}
++                      className="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center"
++                    >
++                      <Plus size={16} className="mr-1" />
++                      Add Reviewer
++                    </button>
++                  </div>
+                 </div>
+ 
+                 {!isEditMode && (
+@@ -1484,6 +1524,18 @@ Tel: 202-6762-1126
+           </div>
+         </div>
+       )}
++      {showReviewerFeedbackEmail && (
++        <ReviewerFeedbackEmailModal
++          isOpen={showReviewerFeedbackEmail}
++          onClose={() => setShowReviewerFeedbackEmail(false)}
++          paperId={paper?._id}
++          recipients={authors
++            .map((a) => a.authorEmail)
++            .filter((e) => e && e.trim() !== "")}
++          initialSubject={reviewerFeedbackEmail.subject}
++          initialHtml={reviewerFeedbackEmail.html}
++        />
++      )}
+       {/* Email Preview Modal */}
+ 
+       {selectedReviewer && (
+diff --git a/frontend/src/Modal/ReviewerFeedbackEmailModal.jsx b/frontend/src/Modal/ReviewerFeedbackEmailModal.jsx
+new file mode 100644
+index 0000000..edb936d
+--- /dev/null
++++ b/frontend/src/Modal/ReviewerFeedbackEmailModal.jsx
+@@ -0,0 +1,101 @@
++import React, { useRef, useState } from "react";
++import { X, Send, Loader2 } from "lucide-react";
++import api from "../services/api";
++
++// Preview (editable) + send the reviewer-comments email to the paper's authors.
++const ReviewerFeedbackEmailModal = ({
++  isOpen,
++  onClose,
++  paperId,
++  recipients = [],
++  initialSubject,
++  initialHtml,
++}) => {
++  const editableRef = useRef(null);
++  const [subject, setSubject] = useState(initialSubject);
++  const [sending, setSending] = useState(false);
++  const [error, setError] = useState("");
++  const [sent, setSent] = useState(false);
++
++  if (!isOpen) return null;
++
++  const handleSend = async () => {
++    if (recipients.length === 0) {
++      setError("No author emails found. Add an author email and save the paper.");
++      return;
++    }
++    setSending(true);
++    setError("");
++    try {
++      await api.post(`/ajmtpapers/${paperId}/send-authors-email`, {
++        emails: recipients,
++        subject,
++        html: editableRef.current.innerHTML,
++      });
++      setSent(true);
++      setTimeout(onClose, 1500);
++    } catch (err) {
++      setError(err.response?.data?.message || "Failed to send email");
++    } finally {
++      setSending(false);
++    }
++  };
++
++  return (
++    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4">
++      <div className="bg-white w-full max-w-3xl max-h-[90vh] flex flex-col rounded-lg shadow-xl overflow-hidden">
++        <div className="flex justify-between items-center p-4 border-b">
++          <h3 className="font-semibold">Email to Authors – Reviewer Comments</h3>
++          <button type="button" onClick={onClose}>
++            <X size={18} />
++          </button>
++        </div>
++
++        <div className="flex-1 overflow-y-auto p-4 space-y-3">
++          {error && <div className="text-red-600 bg-red-50 p-2 rounded text-sm">{error}</div>}
++          {sent && <div className="text-green-700 bg-green-50 p-2 rounded text-sm">Email sent!</div>}
++
++          <div className="text-sm text-gray-600">
++            <span className="font-medium">To (BCC):</span>{" "}
++            {recipients.length ? recipients.join(", ") : "—"}
++          </div>
++
++          <div>
++            <label className="block text-xs font-medium text-gray-600 mb-1">Subject</label>
++            <input
++              className="w-full p-2 border rounded text-sm"
++              value={subject}
++              onChange={(e) => setSubject(e.target.value)}
++            />
++          </div>
++
++          <div
++            ref={editableRef}
++            contentEditable
++            suppressContentEditableWarning
++            className="p-4 bg-gray-50 border rounded min-h-[350px] text-sm outline-none focus:ring-2 focus:ring-emerald-500"
++            dangerouslySetInnerHTML={{ __html: initialHtml }}
++          />
++          <p className="text-xs text-gray-500">You can edit the email text above before sending.</p>
++        </div>
++
++        <div className="flex justify-end gap-3 p-4 border-t bg-gray-50">
++          <button type="button" onClick={onClose} className="px-4 py-2 border rounded text-sm">
++            Close
++          </button>
++          <button
++            type="button"
++            onClick={handleSend}
++            disabled={sending || sent}
++            className="px-5 py-2 bg-emerald-600 text-white rounded text-sm flex items-center disabled:opacity-60"
++          >
++            {sending ? <Loader2 className="animate-spin mr-2" size={16} /> : <Send className="mr-2" size={16} />}
++            Send Email
++          </button>
++        </div>
++      </div>
++    </div>
++  );
++};
++
++export default ReviewerFeedbackEmailModal;
+diff --git a/frontend/src/utils/reviewerFeedbackEmail.js b/frontend/src/utils/reviewerFeedbackEmail.js
+new file mode 100644
+index 0000000..515376b
+--- /dev/null
++++ b/frontend/src/utils/reviewerFeedbackEmail.js
+@@ -0,0 +1,89 @@
++// Builds the "Reviewer comments" email that is sent to the authors.
++// Only reviewers whose review has been SAVED (persisted in the DB) are included.
++
++const escapeHtml = (value = "") =>
++  String(value)
++    .replace(/&/g, "&amp;")
++    .replace(/</g, "&lt;")
++    .replace(/>/g, "&gt;")
++    .replace(/"/g, "&quot;");
++
++const nl2br = (value = "") => escapeHtml(value).replace(/\r?\n/g, "<br/>");
++
++// A reviewer counts as "responded" once at least one review field is saved.
++export const hasSavedReview = (r) =>
++  Boolean(
++    (r?.reviewerScore && String(r.reviewerScore).trim()) ||
++      (r?.reviewerRemarks && String(r.reviewerRemarks).trim()) ||
++      (r?.reviewerComments && String(r.reviewerComments).trim()),
++  );
++
++export const getRespondedReviewers = (savedReviewers = []) =>
++  savedReviewers
++    .filter(hasSavedReview)
++    .sort((a, b) => (a.reviewerNumber || 0) - (b.reviewerNumber || 0));
++
++const label = (r, i) => `Reviewer ${r.reviewerNumber || i + 1}`;
++const displayName = (r, i) => (r.reviewerName?.trim() ? r.reviewerName.trim() : label(r, i));
++
++export const buildReviewerFeedbackEmail = ({ reviewers, uniqueId, paperTitle }) => {
++  const list = getRespondedReviewers(reviewers);
++  const multiple = list.length > 1;
++
++  const names = list.map(displayName).join(", ");
++
++  const scores = list
++    .filter((r) => r.reviewerScore)
++    .map((r, i) =>
++      multiple ? `${label(r, i)} Score - ${escapeHtml(r.reviewerScore)}` : escapeHtml(r.reviewerScore),
++    )
++    .join(", ");
++
++  const remarksList = list
++    .filter((r) => r.reviewerRemarks)
++    .map((r, i) =>
++      multiple ? `${label(r, i)} - ${escapeHtml(r.reviewerRemarks)}` : escapeHtml(r.reviewerRemarks),
++    )
++    .join(", ");
++
++  const comments = list
++    .filter((r) => r.reviewerComments)
++    .map((r, i) =>
++      multiple
++        ? `<b>${label(r, i)}:</b> ${nl2br(r.reviewerComments)}`
++        : nl2br(r.reviewerComments),
++    )
++    .join("<br/>");
++
++  const subject = `${names} Comments of your Paper Submitted`;
++
++  const intro = multiple
++    ? `Your paper has been sent for peer review, and the review reports from <b>${escapeHtml(names)}</b> have been received. The details are provided below:`
++    : `Your paper has been sent for peer review, and the review report from <b>${escapeHtml(names)}</b> has been received. The details are provided below:`;
++
++  const evaluation = multiple ? "the reviewers' evaluation" : "the reviewer's evaluation";
++
++  const html = [
++    `<p>Dear Author(s),</p>`,
++    `<p>${intro}</p>`,
++    `<p>`,
++    `<b>Paper ID:</b> ${escapeHtml(uniqueId)}<br/>`,
++    `<b>Paper Title:</b> ${escapeHtml(paperTitle)}<br/>`,
++    `<b>Reviewer Score:</b> ${scores || "NA"}<br/>`,
++    `<b>Reviewer Remarks:</b> ${remarksList || "NA"}<br/>`,
++    `<b>Reviewer Comments / Suggestions:</b> ${comments ? "<br/>" + comments : "NA"}`,
++    `</p>`,
++    `<p>Based on ${evaluation}, we confirm that your paper is <b>${remarksList || "NA"}</b>.</p>`,
++    `<p>We kindly request you to review the comments and suggestions given by the reviewer. Make the necessary revisions (if required) to your manuscript and resubmit the revised paper for further processing.</p>`,
++    `<p>This information is provided for your reference. You may log in to the journal website to view the status of your submitted paper.</p>`,
++    `<p>We also encourage you to subscribe to the journal or recommend it to your institution to support the dissemination of quality research and scholarly work.</p>`,
++    `<p>Thank you for your submission.</p>`,
++    `<p>Yours sincerely,<br/>`,
++    `Dr. A. Madhava Rao (Assistant Editor)<br/>`,
++    `ARAI Journal of Mobility Technology<br/>`,
++    `Knowledge Centre, ARAI, Kothrud<br/>`,
++    `Tel: 020-6762-1126</p>`,
++  ].join("");
++
++  return { subject, html };
++};
