@@ -1,5 +1,31 @@
 const ArrivalsAndNews = require("../models/ArrivalsAndNews");
 
+// Sort news rows alphabetically by source (then topic), case-insensitive.
+// Empty sources go last. Sr.No is re-numbered.
+const sortNewsRows = (rows) => {
+  if (!Array.isArray(rows)) return rows;
+  return [...rows]
+    .sort((a, b) => {
+      const sa = (a.source || "").trim();
+      const sb = (b.source || "").trim();
+      if (!sa && sb) return 1;
+      if (sa && !sb) return -1;
+      const bySource = sa.localeCompare(sb, undefined, { sensitivity: "base" });
+      if (bySource !== 0) return bySource;
+      return (a.newsTopic || "")
+        .trim()
+        .localeCompare((b.newsTopic || "").trim(), undefined, {
+          sensitivity: "base",
+        });
+    })
+    .map((row, i) => ({
+      newsTopic: row.newsTopic,
+      link: row.link,
+      source: row.source,
+      srNo: i + 1,
+    }));
+};
+
 // ===============================
 // Get All (with pagination + search)
 // ===============================
@@ -82,7 +108,7 @@ exports.createArrivalNews = async (req, res) => {
     const newEntry = new ArrivalsAndNews({
       date,
       heading,
-      news,
+      news: sortNewsRows(news),
     });
 
     const saved = await newEntry.save();
@@ -135,7 +161,7 @@ exports.updateArrivalsAndNews = async (req, res, next) => {
 
     const item = await ArrivalsAndNews.findByIdAndUpdate(
       req.params.id,
-      { date, heading, news },
+      { date, heading, news: sortNewsRows(news) },
       { new: true, runValidators: true },
     );
 

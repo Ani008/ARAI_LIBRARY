@@ -70,6 +70,25 @@ const getAutoNewsSubject = () => {
   return `${hindiDay} ${hindiMonth} ${hindiYear} ऑटो समाचार लिंक / ${day}${ordinal} ${engMonth} ${year} Auto News Link`;
 };
 
+// Sort news rows alphabetically by Source (then by News Topic), case-insensitive.
+// Rows with an empty source go to the bottom. Sr.No is re-numbered afterwards.
+const sortNewsRows = (rows = []) =>
+  [...rows]
+    .sort((a, b) => {
+      const sa = (a.source || "").trim();
+      const sb = (b.source || "").trim();
+      if (!sa && sb) return 1;
+      if (sa && !sb) return -1;
+      const bySource = sa.localeCompare(sb, undefined, { sensitivity: "base" });
+      if (bySource !== 0) return bySource;
+      return (a.newsTopic || "")
+        .trim()
+        .localeCompare((b.newsTopic || "").trim(), undefined, {
+          sensitivity: "base",
+        });
+    })
+    .map((row, i) => ({ ...row, srno: i + 1, srNo: i + 1 }));
+
 const NewArrivalsAndNewsModal = ({
   isOpen,
   onClose,
@@ -90,6 +109,7 @@ const NewArrivalsAndNewsModal = ({
   });
 
   const [loading, setLoading] = useState(false);
+  const [sendingEmail, setSendingEmail] = useState(false);
   const [email, setEmail] = useState("");
   const [showPreview, setShowPreview] = useState(false);
   const [previewHtml, setPreviewHtml] = useState("");
@@ -100,7 +120,7 @@ const NewArrivalsAndNewsModal = ({
       setFormData({
         date: itemToEdit.date?.split("T")[0] || "",
         heading: itemToEdit.heading || "",
-        news: itemToEdit.news || [],
+        news: sortNewsRows(itemToEdit.news || []),
       });
     } else {
       setFormData({
@@ -164,6 +184,14 @@ const NewArrivalsAndNewsModal = ({
   };
 
   const handleSendEmail = async () => {
+    if (sendingEmail) return; // prevent double clicks
+
+    if (!email) {
+      alert("Please enter an email address");
+      return;
+    }
+
+    setSendingEmail(true);
     try {
       const html = generateEmailHTML(formData);
 
@@ -178,6 +206,8 @@ const NewArrivalsAndNewsModal = ({
     } catch (err) {
       console.error(err);
       alert("Failed to send email");
+    } finally {
+      setSendingEmail(false);
     }
   };
 
@@ -186,10 +216,12 @@ const NewArrivalsAndNewsModal = ({
     setLoading(true);
 
     try {
+      const payload = { ...formData, news: sortNewsRows(formData.news) };
+
       if (itemToEdit) {
-        await api.put(`/arrivals-news/${itemToEdit._id}`, formData);
+        await api.put(`/arrivals-news/${itemToEdit._id}`, payload);
       } else {
-        await api.post("/arrivals-news", formData);
+        await api.post("/arrivals-news", payload);
       }
 
       onSuccess();
@@ -269,6 +301,7 @@ const NewArrivalsAndNewsModal = ({
   };
 
   const generateEmailHTML = (data) => {
+    const sortedNews = sortNewsRows(data.news);
     return `
   <html>
   <head>
@@ -289,7 +322,7 @@ const NewArrivalsAndNewsModal = ({
         <th style="border:1px solid #000; padding:5px;">Source</th>
       </tr>
 
-      ${data.news
+      ${sortedNews
         .map(
           (row, i) => `
         <tr>
@@ -384,9 +417,13 @@ const NewArrivalsAndNewsModal = ({
               <button
                 type="button"
                 onClick={handleSendEmail}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm"
+                disabled={sendingEmail}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send Email
+                {sendingEmail && (
+                  <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                )}
+                {sendingEmail ? "Sending..." : "Send Email"}
               </button>
             </div>
 
@@ -406,7 +443,7 @@ const NewArrivalsAndNewsModal = ({
                 <tbody>
                   {formData.news.map((row, index) => (
                     <tr key={index} className="border-t">
-                      <td className="p-2 text-center">{row.srno}</td>
+                      <td className="p-2 text-center">{index + 1}</td>
 
                       <td className="p-2">
                         <input
@@ -502,9 +539,13 @@ const NewArrivalsAndNewsModal = ({
 
               <button
                 onClick={handleSendEmail}
-                className="px-4 py-2 bg-blue-600 text-white rounded"
+                disabled={sendingEmail}
+                className="px-4 py-2 bg-blue-600 text-white rounded flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send Email
+                {sendingEmail && (
+                  <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                )}
+                {sendingEmail ? "Sending..." : "Send Email"}
               </button>
             </div>
           </div>

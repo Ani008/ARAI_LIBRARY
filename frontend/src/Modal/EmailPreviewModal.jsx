@@ -63,10 +63,6 @@ const EmailPreviewModal = ({
 <tr><td style="${tdStyle}">1</td><td style="${tdStyle}">Long Term Reference Value</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">2</td><td style="${tdStyle}">Concepts & Organization</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">3</td><td style="${tdStyle}">Professional Integrity</td><td style="${tdStyle}"></td></tr>
-
-<tr><td style="${tdStyle}">1</td><td style="${tdStyle}">Long Term Reference Value</td><td style="${tdStyle}"></td></tr>
-<tr><td style="${tdStyle}">2</td><td style="${tdStyle}">Concepts & Organization</td><td style="${tdStyle}"></td></tr>
-<tr><td style="${tdStyle}">3</td><td style="${tdStyle}">Professional Integrity</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">4</td><td style="${tdStyle}">Innovation</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">5</td><td style="${tdStyle}">Quality & Validation</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">6</td><td style="${tdStyle}">Soundness of Conclusion</td><td style="${tdStyle}"></td></tr>

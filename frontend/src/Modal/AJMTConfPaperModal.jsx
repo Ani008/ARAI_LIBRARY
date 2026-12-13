@@ -766,7 +766,7 @@ Tel: 202-6762-1126
                 onClick={() => setActiveTab(tab)}
                 className={`py-3 border-b-2 font-medium text-sm transition ${
                   activeTab === tab
-                    ? "border-emerald-600 text-emerald-600"
+                    ? "border-pink-700 text-pink-700"
                     : "border-transparent text-gray-600 hover:text-gray-800"
                 }`}
               >
@@ -813,7 +813,7 @@ Tel: 202-6762-1126
                       value={formData.uniqueId}
                       onChange={handleInputChange}
                       disabled={isEditMode}
-                      className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 uppercase ${
+                      className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 uppercase ${
                         isEditMode ? "bg-gray-100 cursor-not-allowed" : ""
                       } ${fieldErrors.uniqueId ? "border-red-500" : "border-gray-300"}`}
                       placeholder="e.g., AJMT2024-001"
@@ -834,7 +834,7 @@ Tel: 202-6762-1126
                       name="finalPaperNo"
                       value={formData.finalPaperNo}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                       placeholder="Final paper number"
                     />
                   </div>
@@ -848,7 +848,7 @@ Tel: 202-6762-1126
                       name="finalPaperReceivedDate"
                       value={formData.finalPaperReceivedDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     />
                   </div>
                 </div>
@@ -864,7 +864,7 @@ Tel: 202-6762-1126
                     name="paperTitle"
                     value={formData.paperTitle}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 ${
+                    className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 ${
                       fieldErrors.paperTitle
                         ? "border-red-500"
                         : "border-gray-300"
@@ -890,7 +890,7 @@ Tel: 202-6762-1126
                       name="sessionNoTitle"
                       value={formData.sessionNoTitle}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 ${
+                      className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 ${
                         fieldErrors.sessionNoTitle
                           ? "border-red-500"
                           : "border-gray-300"
@@ -913,7 +913,7 @@ Tel: 202-6762-1126
                       name="abstractAcceptance"
                       value={formData.abstractAcceptance}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 ${
+                      className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-pink-500 ${
                         fieldErrors.abstractAcceptance
                           ? "border-red-500"
                           : "border-gray-300"
@@ -941,7 +941,7 @@ Tel: 202-6762-1126
                     value={formData.abstractText}
                     onChange={handleInputChange}
                     rows={10}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 resize-y"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 resize-y"
                     placeholder="Paste or type the full abstract here..."
                   />
                 </div>
@@ -958,7 +958,7 @@ Tel: 202-6762-1126
                   {/* Upload Box */}
                   <label className="cursor-pointer block">
                     <div
-                      className={`border-2 border-dashed rounded-lg px-6 py-8 text-center hover:border-emerald-400 transition ${
+                      className={`border-2 border-dashed rounded-lg px-6 py-8 text-center hover:border-pink-400 transition ${
                         fieldErrors.pdfFile
                           ? "border-red-500 bg-red-50"
                           : "border-gray-300"
@@ -1005,38 +1005,38 @@ Tel: 202-6762-1126
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Abstract Date
+                      Abstract Submission Date
                     </label>
                     <input
                       type="date"
                       name="abstractDate"
                       value={formData.abstractDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Manuscript Date
+                      Manuscript Submission Date
                     </label>
                     <input
                       type="date"
                       name="manuscriptDate"
                       value={formData.manuscriptDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Plagiarism Date
+                      Plagiarism Sent On Date
                     </label>
                     <input
                       type="date"
                       name="plagiarismDate"
                       value={formData.plagiarismDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     />
                   </div>
                   <div>
@@ -1048,7 +1048,7 @@ Tel: 202-6762-1126
                       name="plagiarismCheckedOnDate"
                       value={formData.plagiarismCheckedOnDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     />
                   </div>
                 </div>
@@ -1136,7 +1136,7 @@ Tel: 202-6762-1126
                       name="status"
                       value={formData.status}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     >
                       {STATUS_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -1148,7 +1148,7 @@ Tel: 202-6762-1126
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Manuscript Received Date
+                      Revised Manuscript Received Date
                     </label>
                     <input
                       type="date"
@@ -1186,7 +1186,7 @@ Tel: 202-6762-1126
                       name="organizationApproved"
                       value={formData.organizationApproved}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     >
                       <option value="">Select</option>
                       <option value="Yes">Yes</option>
@@ -1203,7 +1203,7 @@ Tel: 202-6762-1126
                       name="organizationApprovedDate"
                       value={formData.organizationApprovedDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     />
                   </div>
 
@@ -1215,7 +1215,7 @@ Tel: 202-6762-1126
                       name="organizationApprovalOfJournal"
                       value={formData.organizationApprovalOfJournal}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     >
                       <option value="">Select</option>
                       <option value="Yes">Yes</option>
@@ -1234,7 +1234,7 @@ Tel: 202-6762-1126
                     value={formData.remarks}
                     onChange={handleInputChange}
                     rows={4}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500"
                     placeholder="Any additional notes..."
                   />
                 </div>
@@ -1270,7 +1270,7 @@ Tel: 202-6762-1126
                   <button
                     type="button"
                     onClick={addAuthor}
-                    className="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center"
+                    className="text-sm text-pink-700 hover:text-pink-800 font-medium flex items-center"
                   >
                     <Plus size={16} className="mr-1" />
                     Add Author
@@ -1319,7 +1319,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Author Name"
                           />
                         </div>
@@ -1338,7 +1338,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Author Email"
                           />
                         </div>
@@ -1357,7 +1357,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="University Name"
                           />
                         </div>
@@ -1376,7 +1376,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="City Name"
                           />
                         </div>
@@ -1395,7 +1395,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Full Address"
                           />
                         </div>
@@ -1414,7 +1414,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Phone No"
                           />
                         </div>
@@ -1433,7 +1433,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Country"
                           />
                         </div>
@@ -1453,7 +1453,7 @@ Tel: 202-6762-1126
                   <button
                     type="button"
                     onClick={addAbstractReviewer}
-                    className="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center"
+                    className="text-sm text-pink-700 hover:text-pink-800 font-medium flex items-center"
                   >
                     <Plus size={16} className="mr-1" />
                     Add Abstract Reviewer
@@ -1512,7 +1512,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Reviewer Name"
                           />
                         </div>
@@ -1531,7 +1531,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Reviewer Email"
                           />
                         </div>
@@ -1547,7 +1547,7 @@ Tel: 202-6762-1126
                             disabled={
                               !reviewer.reviewerName || !reviewer.reviewerEmail
                             }
-                            className="flex items-center justify-center py-2 px-4 rounded font-medium text-sm transition border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex items-center justify-center py-2 px-4 rounded font-medium text-sm transition border-2 border-pink-700 text-pink-700 hover:bg-pink-50 disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             {reviewer.emailSent ? (
                               <>
@@ -1707,7 +1707,7 @@ Tel: 202-6762-1126
                   <button
                     type="button"
                     onClick={addReviewer}
-                    className="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center"
+                    className="text-sm text-pink-700 hover:text-pink-800 font-medium flex items-center"
                   >
                     <Plus size={16} className="mr-1" />
                     Add Reviewer
@@ -1766,7 +1766,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Reviewer Name"
                           />
                         </div>
@@ -1785,7 +1785,7 @@ Tel: 202-6762-1126
                                 e.target.value,
                               )
                             }
-                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-pink-500 focus:border-pink-500 text-sm"
                             placeholder="Reviewer Email"
                           />
                         </div>
@@ -1801,7 +1801,7 @@ Tel: 202-6762-1126
                             disabled={
                               !reviewer.reviewerName || !reviewer.reviewerEmail
                             }
-                            className="flex items-center justify-center py-2 px-4 rounded font-medium text-sm transition border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex items-center justify-center py-2 px-4 rounded font-medium text-sm transition border-2 border-pink-700 text-pink-700 hover:bg-pink-50 disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             {reviewer.emailSent ? (
                               <>
@@ -1968,7 +1968,7 @@ Tel: 202-6762-1126
             type="submit"
             onClick={handleSubmit}
             disabled={loading}
-            className="bg-emerald-600 text-white px-8 py-2 rounded hover:bg-emerald-700 transition disabled:bg-emerald-300 disabled:cursor-not-allowed flex items-center text-sm font-medium"
+            className="bg-pink-700 text-white px-8 py-2 rounded hover:bg-pink-800 transition disabled:bg-pink-300 disabled:cursor-not-allowed flex items-center text-sm font-medium"
           >
             {loading ? (
               <>

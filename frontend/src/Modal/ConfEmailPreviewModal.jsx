@@ -63,10 +63,6 @@ const ConfEmailPreviewModal = ({
 <tr><td style="${tdStyle}">1</td><td style="${tdStyle}">Long Term Reference Value</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">2</td><td style="${tdStyle}">Concepts & Organization</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">3</td><td style="${tdStyle}">Professional Integrity</td><td style="${tdStyle}"></td></tr>
-
-<tr><td style="${tdStyle}">1</td><td style="${tdStyle}">Long Term Reference Value</td><td style="${tdStyle}"></td></tr>
-<tr><td style="${tdStyle}">2</td><td style="${tdStyle}">Concepts & Organization</td><td style="${tdStyle}"></td></tr>
-<tr><td style="${tdStyle}">3</td><td style="${tdStyle}">Professional Integrity</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">4</td><td style="${tdStyle}">Innovation</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">5</td><td style="${tdStyle}">Quality & Validation</td><td style="${tdStyle}"></td></tr>
 <tr><td style="${tdStyle}">6</td><td style="${tdStyle}">Soundness of Conclusion</td><td style="${tdStyle}"></td></tr>
@@ -180,7 +176,7 @@ const ConfEmailPreviewModal = ({
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
       <div className="bg-white rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-        <div className="bg-emerald-600 text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-pink-700 text-white px-6 py-4 flex items-center justify-between">
           <h2 className="text-xl font-bold">Email Preview</h2>
           <button onClick={onClose}>
             <X size={20} />
@@ -216,7 +212,7 @@ const ConfEmailPreviewModal = ({
           <button
             onClick={handleSend}
             disabled={sending}
-            className="bg-emerald-600 text-white px-6 py-2 rounded flex items-center"
+            className="bg-pink-700 text-white px-6 py-2 rounded flex items-center"
           >
             {sending ? (
               <Loader2 className="animate-spin mr-2" size={18} />

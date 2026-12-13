@@ -306,6 +306,14 @@ const AJMTPapersPage = () => {
                       <div className="font-semibold text-slate-800">
                         {paper.paperTitle}
                       </div>
+                      {paper.authors?.some((a) => a.authorName) && (
+                        <div className="text-sm font-medium text-emerald-600 mt-0.5">
+                          {paper.authors
+                            .map((a) => a.authorName)
+                            .filter(Boolean)
+                            .join(", ")}
+                        </div>
+                      )}
                       <div className="text-xs text-slate-500 mt-1">
                         {paper.uniqueId}
                       </div>
@@ -337,8 +345,20 @@ const AJMTPapersPage = () => {
                     </td>
 
                     {/* Reviewers */}
-                    <td className="px-6 py-4 text-sm text-slate-600">
-                      {paper.reviewers?.length || 0}
+                    <td className="px-6 py-4 text-sm text-slate-600 align-middle">
+                      {paper.reviewers?.some((r) => r.reviewerName) ? (
+                        <ol className="space-y-1">
+                          {paper.reviewers
+                            .filter((r) => r.reviewerName)
+                            .map((r, idx) => (
+                              <li key={r._id || idx} className="whitespace-nowrap">
+                                {idx + 1}) {r.reviewerName}
+                              </li>
+                            ))}
+                        </ol>
+                      ) : (
+                        <span className="text-slate-400">—</span>
+                      )}
                     </td>
 
                     {/* Score */}
