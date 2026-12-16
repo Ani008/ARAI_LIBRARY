@@ -33,7 +33,7 @@ const Sidebar = () => {
       title: "ARAI AJMT",
       items: [
         { name: "AJMT Papers", icon: FileSignature, path: "/ajmtpapers" },
-        { name: "AJMT Conf Paper", icon: Presentation, path: "/ajmtconfpapers" },
+        { name: "CONF Paper", icon: Presentation, path: "/ajmtconfpapers" },
       ],
     },
     {

@@ -22,7 +22,8 @@ const NewArrivalsAndNews = () => {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const limit = 5;
+  const [monthLabel, setMonthLabel] = useState("");
+  const [months, setMonths] = useState([]);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -36,8 +37,7 @@ const NewArrivalsAndNews = () => {
 
       const response = await api.get("/arrivals-news", {
         params: {
-          page,
-          limit,
+          page, // each page = one month (page 1 = latest month)
           search: searchTerm,
           startDate,
           endDate,
@@ -48,8 +48,12 @@ const NewArrivalsAndNews = () => {
         setItems(response.data.data || []);
         setTotalPages(response.data.totalPages);
         setCurrentPage(response.data.currentPage);
+        setMonthLabel(response.data.monthLabel || "");
+        setMonths(response.data.months || []);
       } else {
         setItems([]);
+        setMonthLabel("");
+        setMonths([]);
       }
 
       // Keep dropdown options separate
@@ -58,6 +62,8 @@ const NewArrivalsAndNews = () => {
     } catch (error) {
       console.error("Error fetching data:", error);
       setItems([]);
+      setMonthLabel("");
+      setMonths([]);
     } finally {
       setLoading(false);
     }
@@ -85,7 +91,7 @@ const NewArrivalsAndNews = () => {
     if (window.confirm("Are you sure you want to delete this entry?")) {
       try {
         await api.delete(`/arrivals-news/${id}`);
-        fetchItems();
+        fetchItems(currentPage);
       } catch (error) {
         alert("Failed to delete the record.");
       }
@@ -163,6 +169,17 @@ const NewArrivalsAndNews = () => {
 
         {/* Table Content */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          {monthLabel && !loading && (
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-blue-50/40">
+              <h2 className="text-base font-bold text-slate-800 flex items-center gap-2">
+                <Calendar size={16} className="text-blue-600" />
+                {monthLabel}
+              </h2>
+              <span className="text-xs font-medium text-slate-500">
+                {items.length} {items.length === 1 ? "entry" : "entries"}
+              </span>
+            </div>
+          )}
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -188,6 +205,15 @@ const NewArrivalsAndNews = () => {
                       className="py-10 text-center text-slate-400"
                     >
                       Loading...
+                    </td>
+                  </tr>
+                ) : items.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan="3"
+                      className="py-10 text-center text-slate-400"
+                    >
+                      No news entries found.
                     </td>
                   </tr>
                 ) : (
@@ -235,7 +261,7 @@ const NewArrivalsAndNews = () => {
             </table>
 
             {/* Pagination */}
-            <div className="flex justify-center items-center gap-2 py-6">
+            <div className="flex flex-wrap justify-center items-center gap-2 py-6 px-4">
               <button
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((prev) => prev - 1)}
@@ -249,6 +275,7 @@ const NewArrivalsAndNews = () => {
                 return (
                   <button
                     key={page}
+                    title={months[index]?.label}
                     onClick={() => setCurrentPage(page)}
                     className={`px-3 py-1 border rounded ${
                       currentPage === page
@@ -262,7 +289,7 @@ const NewArrivalsAndNews = () => {
               })}
 
               <button
-                disabled={currentPage === totalPages}
+                disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((prev) => prev + 1)}
                 className="px-3 py-1 border rounded disabled:opacity-50"
               >

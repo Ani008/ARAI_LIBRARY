@@ -196,7 +196,7 @@ const AJMTConfPapersPage = () => {
   return (
     <PermissionGuard
       module="ajmtConfPapers"
-      fallback={<AccessDeniedOverlay title="AJMT Conf Paper" />}
+      fallback={<AccessDeniedOverlay title="CONF Paper" />}
     >
       <div className="min-h-screen bg-gray-50">
         {/* HEADER (NO WHITE BG) */}
@@ -204,7 +204,7 @@ const AJMTConfPapersPage = () => {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-slate-900">
-                AJMT Conf Paper
+                CONF Paper
               </h1>
               <p className="mt-1 text-sm text-slate-500">
                 Manage and track conference paper submissions
@@ -220,7 +220,7 @@ const AJMTConfPapersPage = () => {
               className="bg-pink-700 text-white px-6 py-2.5 rounded-lg hover:bg-pink-800 transition shadow-sm font-medium flex items-center"
             >
               <Plus size={18} className="mr-2" />
-              New Conf Paper
+              New CONF Paper
             </button>
           </div>
         </div>

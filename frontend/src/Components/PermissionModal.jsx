@@ -11,7 +11,7 @@ const MODULES = [
   { key: "abstracts", label: "Abstracts" },
   { key: "kcMembers", label: "KC Members" },
   { key: "ajmtPapers", label: "AJMT Papers"},
-  { key: "ajmtConfPapers", label: "AJMT Conf Paper"},
+  { key: "ajmtConfPapers", label: "CONF Paper"},
   { key: "arrivalsNews", label: "New Arrivals & News" },
   { key: "reports", label: "Reports"},
   { key: "upload", label: "Upload Excel"},

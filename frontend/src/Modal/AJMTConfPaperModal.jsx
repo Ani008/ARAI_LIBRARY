@@ -736,7 +736,7 @@ Tel: 202-6762-1126
           <div className="flex items-start justify-between">
             <div>
               <h2 className="text-2xl font-bold text-gray-900">
-                {isEditMode ? "Edit Conf Paper" : "New Conf Paper Entry"}
+                {isEditMode ? "Edit CONF Paper" : "New CONF Paper Entry"}
               </h2>
               <p className="text-sm text-gray-500 mt-1 tracking-wide">
                 Research Management System
@@ -1976,7 +1976,7 @@ Tel: 202-6762-1126
                 Saving...
               </>
             ) : (
-              "Save AJMT Conf Paper"
+              "Save CONF Paper"
             )}
           </button>
         </div>

@@ -48,7 +48,7 @@ const AbstractEmailPreviewModal = ({
 <tr>
 <td>
 
-<p style="margin:0 0 10px 0;"><strong>AJMT Conf – Abstract Review (Paper No. ${escapeHtml(uniqueId)})</strong></p>
+<p style="margin:0 0 10px 0;"><strong>CONF – Abstract Review (Paper No. ${escapeHtml(uniqueId)})</strong></p>
 
 <p style="margin:0 0 8px 0;"><strong>Abstract Information</strong></p>
 

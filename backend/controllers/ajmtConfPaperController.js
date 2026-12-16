@@ -639,7 +639,7 @@ exports.sendAuthorsEmail = async (req, res) => {
     // ✅ Call correct service
     const emailResult = await sendAuthorsEmail(
       emailList,
-      "AJMT Conf Paper Communication",
+      "CONF Paper Communication",
       html
     );
 

@@ -284,30 +284,32 @@ const AJMTPapersPage = () => {
 
         {/* TABLE SECTION (WHITE CARD) */}
         <div className="max-w-7xl mx-auto px-6 pb-10">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
             <table className="w-full text-left">
               <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
                 <tr>
-                  <th className="px-6 py-4">Paper</th>
-                  <th className="px-6 py-4">Type</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4">Submitted</th>
-                  <th className="px-6 py-4">Reviewers</th>
-                  <th className="px-6 py-4">Plagiarism</th>
-                  <th className="px-6 py-4 text-right pr-8">Actions</th>
+                  <th className="px-4 xl:px-6 py-4 whitespace-nowrap">Paper</th>
+                  <th className="px-4 xl:px-6 py-4 whitespace-nowrap">Type</th>
+                  <th className="px-4 xl:px-6 py-4 whitespace-nowrap">Status</th>
+                  <th className="px-4 xl:px-6 py-4 whitespace-nowrap">Submitted</th>
+                  <th className="px-4 xl:px-6 py-4 whitespace-nowrap">Reviewers</th>
+                  <th className="px-4 xl:px-6 py-4 whitespace-nowrap">Plagiarism</th>
+                  <th className="px-4 xl:px-6 py-4 text-right whitespace-nowrap sticky right-0 bg-slate-50 z-10">
+                    Actions
+                  </th>
                 </tr>
               </thead>
 
               <tbody className="divide-y divide-gray-100">
                 {filteredPapers.map((paper) => (
-                  <tr key={paper._id} className="hover:bg-gray-50 transition">
+                  <tr key={paper._id} className="group hover:bg-gray-50 transition">
                     {/* Paper */}
-                    <td className="px-6 py-4">
-                      <div className="font-semibold text-slate-800">
+                    <td className="px-4 xl:px-6 py-4 min-w-[200px] max-w-[320px]">
+                      <div className="font-semibold text-slate-800 break-words">
                         {paper.paperTitle}
                       </div>
                       {paper.authors?.some((a) => a.authorName) && (
-                        <div className="text-sm font-medium text-emerald-600 mt-0.5">
+                        <div className="text-sm font-medium text-emerald-600 mt-0.5 break-words">
                           {paper.authors
                             .map((a) => a.authorName)
                             .filter(Boolean)
@@ -320,12 +322,12 @@ const AJMTPapersPage = () => {
                     </td>
 
                     {/* Type */}
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600 align-middle">
+                    <td className="px-4 xl:px-6 py-4 whitespace-nowrap text-sm text-slate-600 align-middle">
                       {paper.paperType}
                     </td>
 
                     {/* Status */}
-                    <td className="px-6 py-4">
+                    <td className="px-4 xl:px-6 py-4">
                       <span
                         className={`px-3 py-1 whitespace-nowrap inline-block text-xs font-semibold rounded-full border ${getStatusColor(paper.status)}`}
                       >
@@ -334,7 +336,7 @@ const AJMTPapersPage = () => {
                     </td>
 
                     {/* Date */}
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600 align-middle">
+                    <td className="px-4 xl:px-6 py-4 whitespace-nowrap text-sm text-slate-600 align-middle">
                       {formatDate(paper.date)}
                       {paper.tentativeDateOfPublication && (
                         <div className="text-xs text-cyan-800 mt-1">
@@ -345,13 +347,13 @@ const AJMTPapersPage = () => {
                     </td>
 
                     {/* Reviewers */}
-                    <td className="px-6 py-4 text-sm text-slate-600 align-middle">
+                    <td className="px-4 xl:px-6 py-4 text-sm text-slate-600 align-middle">
                       {paper.reviewers?.some((r) => r.reviewerName) ? (
                         <ol className="space-y-1">
                           {paper.reviewers
                             .filter((r) => r.reviewerName)
                             .map((r, idx) => (
-                              <li key={r._id || idx} className="whitespace-nowrap">
+                              <li key={r._id || idx} className="break-words">
                                 {idx + 1}) {r.reviewerName}
                               </li>
                             ))}
@@ -362,12 +364,12 @@ const AJMTPapersPage = () => {
                     </td>
 
                     {/* Score */}
-                    <td className="px-6 py-4 text-sm font-semibold text-slate-800">
+                    <td className="px-4 xl:px-6 py-4 text-sm font-semibold text-slate-800">
                       {paper.plagiarismPercentage}%
                     </td>
 
                     {/* Actions */}
-                    <td className="px-6 py-4 text-right pr-8">
+                    <td className="px-4 xl:px-6 py-4 text-right sticky right-0 bg-white group-hover:bg-gray-50 transition z-10">
                       <div className="flex justify-end gap-2">
                         <button
                           onClick={() => handleEdit(paper)}
